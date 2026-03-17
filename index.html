@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍮 Mundo dos Pudins</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --caramel: #C8860A;
+    --caramel-light: #F5A623;
+    --cream: #FDF6E3;
+    --cream-dark: #F0E6C8;
+    --brown: #3D1C02;
+    --brown-mid: #7A3B10;
+    --white: #FFFDF7;
+    --shadow: rgba(61,28,2,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #3D1C02 0%, #7A3B10 40%, #C8860A 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,0.25) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,0.15) 0%, transparent 70%);
+    bottom: -80px; left: -80px;
+    animation: pulse 5s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  .hero-emoji {
+    font-size: 6rem;
+    animation: wobble 3s ease-in-out infinite;
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: -2px;
+    position: relative; z-index: 1;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .hero h1 span {
+    color: var(--caramel-light);
+    font-style: italic;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    color: rgba(253,246,227,0.8);
+    margin-top: 1rem;
+    font-weight: 300;
+    position: relative; z-index: 1;
+  }
+
+  .hero-btn {
+    margin-top: 2.5rem;
+    background: var(--caramel-light);
+    color: var(--brown);
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    position: relative; z-index: 1;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 8px 30px rgba(200,134,10,0.4);
+  }
+
+  .hero-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(200,134,10,0.5);
+    background: #FFB830;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253,246,227,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--cream-dark);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--brown);
+  }
+
+  .nav-logo span { color: var(--caramel); }
+
+  .nav-links {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 2px solid var(--cream-dark);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--brown-mid);
+    font-weight: 500;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--caramel);
+    border-color: var(--caramel);
+    color: white;
+  }
+
+  /* SEARCH */
+  .search-bar {
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .search-bar input {
+    width: 100%;
+    max-width: 500px;
+    padding: 0.9rem 1.5rem;
+    border: 2px solid var(--cream-dark);
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    background: white;
+    color: var(--brown);
+    outline: none;
+    transition: border-color 0.2s;
+    box-shadow: 0 4px 15px var(--shadow);
+  }
+
+  .search-bar input:focus { border-color: var(--caramel); }
+
+  /* SECTION TITLE */
+  .section-title {
+    text-align: center;
+    padding: 1rem 2rem 2rem;
+  }
+
+  .section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--brown);
+  }
+
+  .section-title h2 em {
+    color: var(--caramel);
+    font-style: italic;
+  }
+
+  /* GRID */
+  .recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 0 2rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* CARD */
+  .recipe-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .recipe-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(61,28,2,0.2);
+  }
+
+  .recipe-card.hidden { display: none; }
+
+  .card-emoji {
+    font-size: 5rem;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+    display: block;
+    transition: transform 0.3s;
+  }
+
+  .recipe-card:hover .card-emoji { transform: scale(1.1) rotate(5deg); }
+
+  .card-body { padding: 1.5rem; }
+
+  .card-tag {
+    display: inline-block;
+    background: var(--cream-dark);
+    color: var(--brown-mid);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .card-body p {
+    font-size: 0.9rem;
+    color: var(--brown-mid);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--brown-mid);
+    border-top: 1px solid var(--cream-dark);
+    padding-top: 1rem;
+  }
+
+  .card-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+  .ver-receita {
+    width: 100%;
+    margin-top: 1rem;
+    background: var(--caramel);
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .ver-receita:hover { background: var(--brown-mid); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(61,28,2,0.7);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open { opacity: 1; visibility: visible; }
+
+  .modal {
+    background: white;
+    border-radius: 24px;
+    max-width: 650px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s;
+    position: relative;
+  }
+
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+  .modal-header {
+    background: linear-gradient(135deg, var(--brown) 0%, var(--brown-mid) 100%);
+    padding: 2rem;
+    text-align: center;
+    position: sticky; top: 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .modal-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+
+  .modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--cream);
+    font-style: italic;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.35); }
+
+  .modal-body { padding: 2rem; }
+
+  .modal-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .meta-chip {
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    color: var(--brown);
+    font-weight: 500;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  .modal-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--caramel-light);
+  }
+
+  .ingredients-list {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .ingredients-list li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--brown);
+    cursor: pointer;
+    transition: background 0.15s;
+    border-radius: 6px;
+    padding-left: 0.5rem;
+  }
+
+  .ingredients-list li:hover { background: var(--cream); }
+  .ingredients-list li.checked { text-decoration: line-through; color: #aaa; }
+  .ingredients-list li::before { content: '🟡'; font-size: 0.6rem; }
+  .ingredients-list li.checked::before { content: '✅'; }
+
+  .steps-list { list-style: none; margin-bottom: 1.5rem; }
+
+  .steps-list li {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    min-width: 32px; height: 32px;
+    background: var(--caramel);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .step-text {
+    font-size: 0.95rem;
+    color: var(--brown);
+    line-height: 1.6;
+    padding-top: 0.3rem;
+  }
+
+  .dica-box {
+    background: linear-gradient(135deg, #FFF8E7, var(--cream-dark));
+    border: 1px solid var(--caramel-light);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .dica-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--caramel);
+    margin-bottom: 0.5rem;
+  }
+
+  .dica-box p { font-size: 0.9rem; color: var(--brown-mid); line-height: 1.6; }
+
+  /* TIMER */
+  .timer-section {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  .timer-section h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: var(--brown);
+  }
+
+  .timer-display {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--caramel);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+  }
+
+  .timer-btns { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+
+  .timer-btn {
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    border: 2px solid var(--caramel);
+    background: transparent;
+    color: var(--caramel);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+  }
+
+  .timer-btn:hover, .timer-btn.primary {
+    background: var(--caramel);
+    color: white;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown);
+    color: var(--cream);
+    text-align: center;
+    padding: 3rem 2rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+
+  footer span { color: var(--caramel-light); }
+
+  /* NO RESULTS */
+  .no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--brown-mid);
+    grid-column: 1/-1;
+    display: none;
+  }
+
+  .no-results.show { display: block; }
+  .no-results span { font-size: 4rem; display: block; margin-bottom: 1rem; }
+
+  /* SCROLL TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--caramel);
+    color: white;
+    border: none;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 200;
+    box-shadow: 0 4px 15px rgba(200,134,10,0.4);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .scroll-top.show { opacity: 1; }
+
+  @media(max-width: 600px) {
+    .recipes-grid { grid-template-columns: 1fr; padding: 0 1rem 3rem; }
+    nav { flex-direction: column; gap: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-emoji">🍮</span>
+  <h1>Mundo dos <span>Pudins</span></h1>
+  <p>Receitas irresistíveis para adoçar qualquer momento</p>
+  <a href="#receitas" class="hero-btn">Ver receitas ↓</a>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🍮 <span>Pudins</span></div>
+  <div class="nav-links">
+    <button class="filter-btn active" data-cat="todos">Todos</button>
+    <button class="filter-btn" data-cat="classico">Clássico</button>
+    <button class="filter-btn" data-cat="chocolate">Chocolate</button>
+    <button class="filter-btn" data-cat="frutas">Frutas</button>
+    <button class="filter-btn" data-cat="especial">Especial</button>
+  </div>
+</nav>
+
+<!-- SEARCH -->
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="🔍  Buscar receita..." />
+</div>
+
+<!-- GRID -->
+<section id="receitas">
+  <div class="section-title">
+    <h2>Nossas <em>Receitas</em></h2>
+  </div>
+  <div class="recipes-grid" id="grid">
+
+    <!-- CARD 1 -->
+    <div class="recipe-card" data-cat="classico" data-name="pudim de leite condensado">
+      <span class="card-emoji">🍮</span>
+      <div class="card-body">
+        <span class="card-tag">Clássico</span>
+        <h3>Pudim de Leite Condensado</h3>
+        <p>O clássico brasileiro que derrete na boca, com calda de caramelo dourada e irresistível.</p>
+        <div class="card-meta">
+          <span>⏱ 1h30</span>
+          <span>👨‍🍳 Médio</span>
+          <span>🍽 8 porções</span>
+        </div>
+        <button class="ver-receita" onclick="openModal(0)">Ver Receita Completa</button>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="recipe-card" data-cat="chocolate" data-name="pudim de chocolate">
+      <span class="card-emoji">🍫</span>
+      <div class="card-body">
+        <span class="card-tag">Chocolate</span>
+        <h3>Pudim de Chocolate</h3>
+        <p>Intenso, cremoso e irresistível. Para os amantes de chocolate que não abrem mão do pudim.</p>
+        <div class="card-meta">
+          <span>⏱ 1h20</span>
+          <span>👨‍🍳 Fácil</span>
+          <span>🍽 8 porções</span>
+        </div>
+        <button class="ver-receita" onclick="openModal(1)">Ver Receita Completa</button>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="recipe-card" data-cat="frutas" data-name="pudim de maracujá">
+      <span class="card-emoji">🌺</span>
+      <div class="card-body">
+        <span class="card-tag">Frutas</span>
+        <h3>Pudim de Maracujá</h3>
+        <p>Refrescante e tropical, com o azedinho do maracujá equilibrando o doce cremoso.</p>
+        <div class="card-meta">
+          <span>⏱ 1h15</span>
+          <span>👨‍🍳 Fácil</span>
+          <span>🍽 6 porções</span>
+        </div>
+        <button class="ver-receita" onclick="openModal(2)">Ver Receita Completa</button>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="recipe-card" data-cat="especial" data-name="pudim de coco">
+      <span class="card-emoji">🥥</span>
+      <div class="card-body">
+        <span class="card-tag">Especial</span>
+        <h3>Pudim de Coco</h3>
+        <p>Com leite de coco e coco ralado, esse pudim tem textura única e sabor exótico delicioso.</p>
+        <div class="card-meta">
+          <span>⏱ 1h25</span>
+          <span>👨‍🍳 Médio</span>
+          <span>🍽 8 porções</span>
+        </div>
+        <button class="ver-receita" onclick="openModal(3)">Ver Receita Completa</button>
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="recipe-card" data-cat="classico" data-name="pudim de pão">
+      <span class="card-emoji">🍞</span>
+      <div class="card-body">
+        <span class="card-tag">Clássico</span>
+        <h3>Pudim de Pão</h3>
+        <p>Econômico, fácil e delicioso! Aproveite o pão amanhecido nessa receita afetiva e reconfortante.</p>
+        <div class="card-meta">
+          <span>⏱ 1h</span>
+          <span>👨‍🍳 Fácil</span>
+          <span>🍽 10 porções</span>
+        </div>
+        <button class="ver-receita" onclick="openModal(4)">Ver Receita Completa</button>
+      </div>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="recipe-card" data-cat="especial" data-name="pudim de café">
+      <span class="card-emoji">☕</span>
+      <div class="card-body">
+        <span class="card-tag">Especial</span>
+        <h3>Pudim de Café</h3>
+        <p>Para os apaixonados por café, um pudim sofisticado com aroma e sabor marcantes.</p>
+        <div class="card-meta">
+          <span>⏱ 1h30</span>
+          <span>👨‍🍳 Médio</span>
+          <span>🍽 6 porções</span>
+        </div>
+        <button class="ver-receita" onclick="openModal(5)">Ver Receita Completa</button>
+      </div>
+    </div>
+
+    <!-- CARD 7 -->
+    <div class="recipe-card" data-cat="frutas" data-name="pudim de morango">
+      <span class="card-emoji">🍓</span>
+      <div class="card-body">
+        <span class="card-tag">Frutas</span>
+        <h3>Pudim de Morango</h3>
+        <p>Colorido, fresco e encantador. Com calda de morango artesanal por cima, é festa garantida!</p>
+        <div class="card-meta">
+          <span>⏱ 1h10</span>
+          <span>👨‍🍳 Fácil</span>
+          <span>🍽 8 porções</span>
+        </div>
+        <button class="ver-receita" onclick="openModal(6)">Ver Receita Completa</button>
+      </div>
+    </div>
+
+    <!-- CARD 8 -->
+    <div class="recipe-card" data-cat="chocolate" data-name="pudim de nutella">
+      <span class="card-emoji">🫙</span>
+      <div class="card-body">
+        <span class="card-tag">Chocolate</span>
+        <h3>Pudim de Nutella</h3>
+        <p>Indulgente e irresistível, com a cremosidade da Nutella em cada garfada. Sucesso absoluto!</p>
+        <div class="card-meta">
+          <span>⏱ 1h20</span>
+          <span>👨‍🍳 Fácil</span>
+          <span>🍽 8 porções</span>
+        </div>
+        <button class="ver-receita" onclick="openModal(7)">Ver Receita Completa</button>
+      </div>
+    </div>
+
+    <div class="no-results" id="noResults">
+      <span>😔</span>
+      Nenhuma receita encontrada. Tente outro termo!
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <span class="modal-emoji" id="modalEmoji"></span>
+      <h2 id="modalTitle"></h2>
+    </div>
+    <div class="modal-body">
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-section">
+        <h3>🛒 Ingredientes</h3>
+        <ul class="ingredients-list" id="modalIngredients"></ul>
+      </div>
+      <div class="modal-section">
+        <h3>📋 Modo de Preparo</h3>
+        <ol class="steps-list" id="modalSteps"></ol>
+      </div>
+      <div class="dica-box" id="modalDica"></div>
+      <div class="timer-section">
+        <h4>⏱ Temporizador de Cozinha</h4>
+        <div class="timer-display" id="timerDisplay">00:00</div>
+        <div class="timer-btns">
+          <button class="timer-btn" onclick="setTimer(5)">5 min</button>
+          <button class="timer-btn" onclick="setTimer(30)">30 min</button>
+          <button class="timer-btn" onclick="setTimer(60)">60 min</button>
+          <button class="timer-btn primary" onclick="startTimer()">▶ Iniciar</button>
+          <button class="timer-btn" onclick="resetTimer()">↺ Zerar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- FOOTER -->
+<footer>
+  Feito com <span>❤️ e muito caramelo</span> · Mundo dos Pudins 🍮
+</footer>
+
+<script>
+const recipes = [
+  {
+    emoji: '🍮',
+    name: 'Pudim de Leite Condensado',
+    tempo: '1h30',
+    dificuldade: 'Médio',
+    porcoes: '8 porções',
+    ingredientes: [
+      '1 lata de leite condensado (395g)',
+      '2 latas de leite integral (use a lata do condensado)',
+      '3 ovos inteiros',
+      '1 xícara de açúcar (para a calda)',
+      '2 col. sopa de água (para a calda)',
+    ],
+    passos: [
+      'Prepare a calda: derreta o açúcar em fogo médio, sem mexer, até dourar. Adicione a água com cuidado (vai espirrar!) e misture rapidamente. Despeje na forma untada.',
+      'Bata no liquidificador o leite condensado, o leite e os ovos por 2 minutos.',
+      'Despeje a mistura delicadamente sobre a calda na forma.',
+      'Cubra com papel alumínio e asse em banho-maria a 180°C por 1h20.',
+      'Tire o alumínio nos últimos 10 minutos para dourar levemente.',
+      'Deixe esfriar completamente e leve à geladeira por mínimo 4 horas antes de desenformar.',
+    ],
+    dica: '💡 Dica de ouro: bata bem os ovos antes para evitar bolhas. Para saber se está pronto, enfie um palito — deve sair limpo!',
+  },
+  {
+    emoji: '🍫',
+    name: 'Pudim de Chocolate',
+    tempo: '1h20',
+    dificuldade: 'Fácil',
+    porcoes: '8 porções',
+    ingredientes: [
+      '1 lata de leite condensado (395g)',
+      '1 lata de creme de leite',
+      '3 ovos',
+      '4 col. sopa de chocolate em pó (50%)',
+      '1 col. sopa de manteiga',
+      '1 xícara de açúcar (calda)',
+    ],
+    passos: [
+      'Faça a calda de açúcar: derreta em fogo médio até caramelizar. Forre a forma.',
+      'Bata no liquidificador o leite condensado, creme de leite, ovos, chocolate e manteiga por 3 minutos.',
+      'Despeje sobre a calda na forma.',
+      'Cubra com alumínio e asse em banho-maria a 180°C por 1h10.',
+      'Espere esfriar e leve à geladeira por pelo menos 3 horas.',
+      'Desenforme e decore com raspas de chocolate se desejar.',
+    ],
+    dica: '💡 Use chocolate 70% cacau para um sabor mais intenso e sofisticado. Sirva gelado com chantilly!',
+  },
+  {
+    emoji: '🌺',
+    name: 'Pudim de Maracujá',
+    tempo: '1h15',
+    dificuldade: 'Fácil',
+    porcoes: '6 porções',
+    ingredientes: [
+      '1 lata de leite condensado (395g)',
+      '1 lata de creme de leite',
+      '3 ovos',
+      '½ xícara de suco concentrado de maracujá',
+      '1 xícara de açúcar (calda)',
+      'Polpa de 1 maracujá para decorar',
+    ],
+    passos: [
+      'Derreta o açúcar para a calda, adicione a polpa de maracujá e cozinhe por 2 minutos. Despeje na forma.',
+      'Bata no liquidificador o leite condensado, creme de leite, ovos e suco de maracujá.',
+      'Despeje a mistura sobre a calda.',
+      'Asse em banho-maria a 180°C por 1 hora.',
+      'Deixe esfriar e gelar por 4 horas.',
+      'Desenforme e sirva com a calda de maracujá por cima.',
+    ],
+    dica: '💡 O equilíbrio ácido-doce é o segredo. Se o maracujá estiver muito ácido, adicione 1 col. sopa de açúcar ao suco.',
+  },
+  {
+    emoji: '🥥',
+    name: 'Pudim de Coco',
+    tempo: '1h25',
+    dificuldade: 'Médio',
+    porcoes: '8 porções',
+    ingredientes: [
+      '1 lata de leite condensado (395g)',
+      '1 lata de leite de coco (200ml)',
+      '1 lata de leite integral',
+      '3 ovos',
+      '1 xícara de coco ralado hidratado',
+      '1 xícara de açúcar (calda)',
+    ],
+    passos: [
+      'Prepare a calda de açúcar e forre a forma redonda.',
+      'Bata no liquidificador o leite condensado, leite de coco, leite integral e ovos.',
+      'Adicione o coco ralado e misture com colher (não bata).',
+      'Despeje na forma com a calda.',
+      'Asse em banho-maria a 180°C por 1h15.',
+      'Deixe gelar por 4 horas. Desenforme e polvilhe coco ralado tostado por cima.',
+    ],
+    dica: '💡 Toste o coco ralado em frigideira seca antes de decorar — o aroma fica incrível e a aparência super profissional!',
+  },
+  {
+    emoji: '🍞',
+    name: 'Pudim de Pão',
+    tempo: '1h',
+    dificuldade: 'Fácil',
+    porcoes: '10 porções',
+    ingredientes: [
+      '4 pães amanhecidos (franceses)',
+      '2 xícaras de leite quente',
+      '1 lata de leite condensado (395g)',
+      '3 ovos',
+      '1 col. chá de baunilha',
+      '1 pitada de canela',
+      '1 xícara de açúcar (calda)',
+    ],
+    passos: [
+      'Deixe o pão de molho no leite quente por 15 minutos até amolecer bem.',
+      'Amasse o pão com garfo ou processe até virar uma massa homogênea.',
+      'Adicione o leite condensado, ovos, baunilha e canela. Misture bem.',
+      'Prepare a calda e forre a forma.',
+      'Despeje a massa e asse a 180°C por 45 minutos (sem banho-maria nesse caso!).',
+      'Deixe esfriar, gelar por 2 horas e desenforme.',
+    ],
+    dica: '💡 Ótima receita antidesperício! Adicione passas ou pedacinhos de banana à massa para variar o sabor.',
+  },
+  {
+    emoji: '☕',
+    name: 'Pudim de Café',
+    tempo: '1h30',
+    dificuldade: 'Médio',
+    porcoes: '6 porções',
+    ingredientes: [
+      '1 lata de leite condensado (395g)',
+      '1 lata de creme de leite',
+      '3 ovos',
+      '3 col. sopa de café solúvel forte',
+      '1 col. sopa de licor de café (opcional)',
+      '1 xícara de açúcar (calda)',
+    ],
+    passos: [
+      'Dissolva o café solúvel em 2 col. de água quente.',
+      'Prepare a calda de açúcar e forre a forma.',
+      'Bata no liquidificador o leite condensado, creme de leite, ovos, café e licor.',
+      'Despeje sobre a calda.',
+      'Asse em banho-maria a 180°C por 1h20.',
+      'Deixe gelar por 6 horas. Desenforme e sirva com chantilly e grãos de café.',
+    ],
+    dica: '💡 Use café espresso bem forte em vez de café solúvel para um resultado ainda mais sofisticado e aromático.',
+  },
+  {
+    emoji: '🍓',
+    name: 'Pudim de Morango',
+    tempo: '1h10',
+    dificuldade: 'Fácil',
+    porcoes: '8 porções',
+    ingredientes: [
+      '1 lata de leite condensado (395g)',
+      '1 caixinha de creme de leite (200g)',
+      '3 ovos',
+      '1 xícara de morangos (200g)',
+      '1 col. sopa de suco de limão',
+      '1 xícara de açúcar (calda)',
+      '200g de morangos frescos para a calda',
+    ],
+    passos: [
+      'Prepare a calda: misture os morangos frescos com ½ xícara de açúcar e leve ao fogo até engrossar. Reserve.',
+      'Faça a calda de açúcar simples e forre a forma.',
+      'Bata no liquidificador o leite condensado, creme de leite, ovos, morangos e limão.',
+      'Despeje sobre a calda na forma.',
+      'Asse em banho-maria a 180°C por 1 hora.',
+      'Gelar por 4 horas. Desenforme e regue com a calda de morango.',
+    ],
+    dica: '💡 O morango deixa o pudim com uma cor rosada linda e natural. Quanto mais maduros os morangos, mais intenso o sabor!',
+  },
+  {
+    emoji: '🫙',
+    name: 'Pudim de Nutella',
+    tempo: '1h20',
+    dificuldade: 'Fácil',
+    porcoes: '8 porções',
+    ingredientes: [
+      '1 lata de leite condensado (395g)',
+      '1 lata de creme de leite',
+      '3 ovos',
+      '4 col. sopa cheias de Nutella',
+      '1 col. sopa de cacau em pó',
+      '1 xícara de açúcar (calda)',
+    ],
+    passos: [
+      'Prepare a calda de caramelo e forre a forma.',
+      'Bata no liquidificador o leite condensado, creme de leite, ovos, Nutella e cacau até ficar liso.',
+      'Despeje a mistura sobre a calda.',
+      'Asse em banho-maria a 180°C por 1h10.',
+      'Tire do forno e deixe esfriar completamente.',
+      'Gelar por no mínimo 4 horas. Desenforme e regue com mais Nutella aquecida.',
+    ],
+    dica: '💡 Aqueça a Nutella por 15 segundos no micro-ondas antes de misturar — fica mais fácil de incorporar e o sabor se distribui melhor.',
+  },
+];
+
+// Timer
+let timerInterval = null;
+let timerSeconds = 0;
+let timerRunning = false;
+
+function setTimer(min) {
+  resetTimer();
+  timerSeconds = min * 60;
+  updateTimerDisplay();
+}
+
+function startTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+  } else if (timerSeconds > 0) {
+    timerRunning = true;
+    timerInterval = setInterval(() => {
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timerDisplay').textContent = '✅ Pronto!';
+        return;
+      }
+      timerSeconds--;
+      updateTimerDisplay();
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = 0;
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+  const s = (timerSeconds % 60).toString().padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+}
+
+// Modal
+function openModal(i) {
+  const r = recipes[i];
+  document.getElementById('modalEmoji').textContent = r.emoji;
+  document.getElementById('modalTitle').textContent = r.name;
+  document.getElementById('modalMeta').innerHTML = `
+    <div class="meta-chip">⏱ ${r.tempo}</div>
+    <div class="meta-chip">👨‍🍳 ${r.dificuldade}</div>
+    <div class="meta-chip">🍽 ${r.porcoes}</div>
+  `;
+  const ul = document.getElementById('modalIngredients');
+  ul.innerHTML = r.ingredientes.map(ing => `<li onclick="this.classList.toggle('checked')">${ing}</li>`).join('');
+  const ol = document.getElementById('modalSteps');
+  ol.innerHTML = r.passos.map((p, idx) => `
+    <li><span class="step-num">${idx+1}</span><span class="step-text">${p}</span></li>
+  `).join('');
+  document.getElementById('modalDica').innerHTML = `<h4>💡 Dica do Chef</h4><p>${r.dica.replace('💡 ','')}</p>`;
+  resetTimer();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  resetTimer();
+}
+
+function closeModalOnBg(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Filter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.recipe-card').forEach(card => {
+      card.classList.toggle('hidden', cat !== 'todos' && card.dataset.cat !== cat);
+    });
+    checkNoResults();
+  });
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  const activeFilter = document.querySelector('.filter-btn.active').dataset.cat;
+  document.querySelectorAll('.recipe-card').forEach(card => {
+    const name = card.dataset.name;
+    const matchSearch = name.includes(q);
+    const matchFilter = activeFilter === 'todos' || card.dataset.cat === activeFilter;
+    card.classList.toggle('hidden', !(matchSearch && matchFilter));
+  });
+  checkNoResults();
+});
+
+function checkNoResults() {
+  const visible = [...document.querySelectorAll('.recipe-card')].some(c => !c.classList.contains('hidden'));
+  document.getElementById('noResults').classList.toggle('show', !visible);
+}
+
+// Scroll top
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+});
+</script>
+</body>
+</html>
